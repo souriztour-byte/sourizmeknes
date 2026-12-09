@@ -1,6 +1,6 @@
 # Sourizmeknes
 
-Website for Sourizmeknes, private tours from Meknes, Morocco. The homepage is one continuous scroll story: a vintage 4x4 leaves Bab Mansour, drives through the medina, past the tours, along the olive-hill road and arrives at Volubilis.
+Website for Sourizmeknes, private tours from Meknes, Morocco. The homepage is one continuous scroll story: a truck leaves Bab Mansour, drives through the medina, past the tours, along the olive-hill road and arrives at Volubilis.
 
 Built with Next.js (App Router, TypeScript), CSS Modules, GSAP + ScrollTrigger and Lenis.
 
@@ -28,10 +28,10 @@ Texts in all three languages live in `src/dictionaries/en.ts`, `fr.ts` and `ar.t
 
 - `src/components/Story.tsx`: the markup for all six scenes, booking and footer.
 - `src/lib/storyMotion.ts`: the scroll animation.
-  - **Desktop** (900px and wider): one pinned stage, a single scrubbed GSAP timeline, Lenis smooth scrolling. The 4x4 follows a route function, including the same S-curve that draws the road (`src/components/art/Road.tsx`). Only transform, opacity, clip-path and filter are animated.
-  - **Phones**: scenes are stacked with native scrolling, light scroll effects, and a bottom trip bar where the 4x4 drives along as you read.
+  - **Desktop** (900px and wider): one pinned stage, a single scrubbed GSAP timeline, Lenis smooth scrolling. The truck follows a route function, including the same S-curve that draws the road (`src/components/art/Road.tsx`). Only transform, opacity, clip-path and filter are animated.
+  - **Phones**: scenes are stacked with native scrolling, light scroll effects, and a bottom trip bar where the truck drives along as you read.
   - **Reduced motion**: every scene is shown as a still, nothing animates.
-- `src/components/art/`: the 4x4, Bab Mansour, the medina, the road and hills, and Volubilis, all drawn as SVG.
+- `src/components/art/`: the truck, Bab Mansour, the medina, the road and hills, and Volubilis, all drawn as SVG.
 
 ## SEO
 
