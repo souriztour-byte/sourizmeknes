@@ -1,8 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-const locales = ["en", "fr", "ar"];
+const locales = ["fr", "en", "ar"];
 
-/* Sends "/" to the visitor's preferred language: /en, /fr or /ar. */
+/* Sends "/" to the visitor's preferred language: /fr, /en or /ar. */
 export function proxy(request: NextRequest) {
   const header = request.headers.get("accept-language") ?? "";
   const preferred = header
@@ -14,7 +14,7 @@ export function proxy(request: NextRequest) {
     .sort((a, b) => b.q - a.q)
     .find((p) => locales.includes(p.lang));
   const url = request.nextUrl.clone();
-  url.pathname = `/${preferred?.lang ?? "en"}`;
+  url.pathname = `/${preferred?.lang ?? "fr"}`;
   return NextResponse.redirect(url);
 }
 

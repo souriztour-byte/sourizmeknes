@@ -1,10 +1,10 @@
-import en, { type Dictionary } from "@/dictionaries/en";
-import fr from "@/dictionaries/fr";
+import en from "@/dictionaries/en";
+import fr, { type Dictionary } from "@/dictionaries/fr";
 import ar from "@/dictionaries/ar";
 
-export const locales = ["en", "fr", "ar"] as const;
+export const locales = ["fr", "en", "ar"] as const;
 export type Locale = (typeof locales)[number];
-export const defaultLocale: Locale = "en";
+export const defaultLocale: Locale = "fr";
 
 const dictionaries: Record<Locale, Dictionary> = { en, fr, ar };
 

@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     applicationName: site.name,
     alternates: {
       canonical: `/${lang}`,
-      languages: { en: "/en", fr: "/fr", ar: "/ar", "x-default": "/en" },
+      languages: { fr: "/fr", en: "/en", ar: "/ar", "x-default": "/fr" },
     },
     openGraph: {
       type: "website",

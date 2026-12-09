@@ -10,7 +10,7 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
   const dict = getDictionary(lang);
 
   const provider = {
-    "@type": "TravelAgency",
+    "@type": "LocalBusiness",
     name: site.name,
     url: `${site.url}/${lang}`,
     address: { "@type": "PostalAddress", addressLocality: site.city, addressCountry: site.countryCode },
@@ -18,23 +18,23 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
     ...(site.whatsapp ? { telephone: `+${site.whatsapp}` } : {}),
   };
 
-  // Prices are placeholders, so no offers are published yet.
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      { ...provider, "@id": `${site.url}/#agency` },
-      ...dict.tours.items.map((tour) => ({
-        "@type": "TouristTrip",
-        name: tour.name,
+      { ...provider, "@id": `${site.url}/#company` },
+      {
+        "@type": "Service",
+        name: dict.meta.title,
+        description: dict.meta.description,
+        serviceType: "Parcel transport",
         inLanguage: lang,
-        touristType: "Private tour",
-        provider: { "@id": `${site.url}/#agency` },
-        itinerary: {
-          "@type": "Place",
-          name: tour.place,
-          address: { "@type": "PostalAddress", addressLocality: tour.place, addressCountry: site.countryCode },
-        },
-      })),
+        provider: { "@id": `${site.url}/#company` },
+        areaServed: [
+          { "@type": "Country", name: "Morocco" },
+          { "@type": "Country", name: "France" },
+          { "@type": "Country", name: "Spain" },
+        ],
+      },
     ],
   };
 

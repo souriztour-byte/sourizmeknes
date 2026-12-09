@@ -1,13 +1,13 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Sourizmeknes, private tours from Meknes, Morocco";
+export const alt = "Souriz Meknès, parcel transport between Morocco, France and Spain";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 const taglines: Record<string, string> = {
-  en: "Private tours from Meknes, Morocco",
-  fr: "Excursions privées depuis Meknès, Maroc",
-  ar: "Private tours from Meknes, Morocco",
+  en: "Parcel transport Morocco – France – Spain",
+  fr: "Transport de colis Maroc – France – Espagne",
+  ar: "Transport de colis Maroc – France – Espagne",
 };
 
 export default async function Image({ params }: { params: Promise<{ lang: string }> }) {
@@ -43,8 +43,8 @@ export default async function Image({ params }: { params: Promise<{ lang: string
           }}
         />
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", padding: "0 80px", width: 760 }}>
-          <div style={{ fontSize: 22, letterSpacing: 6, color: "#A44C2E", fontWeight: 700 }}>MEKNES · MOROCCO</div>
-          <div style={{ fontSize: 96, color: "#2A1E17", fontWeight: 700, marginTop: 16, letterSpacing: -2 }}>Sourizmeknes</div>
+          <div style={{ fontSize: 22, letterSpacing: 6, color: "#A44C2E", fontWeight: 700 }}>MAROC · FRANCE · ESPAGNE</div>
+          <div style={{ fontSize: 96, color: "#2A1E17", fontWeight: 700, marginTop: 16, letterSpacing: -2 }}>Souriz Meknès</div>
           <div style={{ fontSize: 38, color: "#5E4C40", marginTop: 18 }}>{taglines[lang] ?? taglines.en}</div>
         </div>
       </div>

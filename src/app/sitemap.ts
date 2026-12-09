@@ -7,7 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return locales.map((lang) => ({
     url: `${site.url}/${lang}`,
     changeFrequency: "monthly",
-    priority: lang === "en" ? 1 : 0.8,
+    priority: lang === "fr" ? 1 : 0.8,
     alternates: { languages },
   }));
 }

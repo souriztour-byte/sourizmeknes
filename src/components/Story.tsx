@@ -4,9 +4,9 @@ import { useEffect, useRef } from "react";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { site, whatsappLink } from "@/site.config";
 import Jeep from "./art/Jeep";
-import Gate from "./art/Gate";
-import Medina from "./art/Medina";
-import Volubilis from "./art/Volubilis";
+import Depot from "./art/Depot";
+import Port from "./art/Port";
+import Destination from "./art/Destination";
 import { Hills, RoadPath } from "./art/Road";
 import PhotoSlot from "./PhotoSlot";
 import BookingForm from "./BookingForm";
@@ -52,7 +52,7 @@ export default function Story({ dict, lang }: { dict: Dictionary; lang: Locale }
               </span>
             </div>
             <div className={styles.gateWrap} data-gate>
-              <Gate className={styles.gate} />
+              <Depot className={styles.gate} />
               <Jeep className={`${styles.sceneJeep} ${styles.jeepAtGate}`} />
             </div>
           </section>
@@ -68,7 +68,7 @@ export default function Story({ dict, lang }: { dict: Dictionary; lang: Locale }
               {dict.medina.line}
             </p>
             <div className={styles.medinaArt} data-medina-art>
-              <Medina className={styles.medinaSvg} />
+              <Port className={styles.medinaSvg} />
             </div>
           </section>
 
@@ -81,11 +81,11 @@ export default function Story({ dict, lang }: { dict: Dictionary; lang: Locale }
               </h2>
               <ul className={styles.cards}>
                 {dict.tours.items.map((tour) => {
-                  const wa = whatsappLink(dict.waTour.replace("{tour}", tour.name));
+                  const wa = whatsappLink(dict.waTour.replace("{tour}", tour.cities));
                   return (
                     <li key={tour.id} className={styles.card} data-card>
                       <PhotoSlot
-                        src={site.images.tours[tour.id]}
+                        src={site.images.agencies[tour.id]}
                         alt={tour.name}
                         label={tour.name}
                         tag={dict.photoPlaceholder}
@@ -93,18 +93,15 @@ export default function Story({ dict, lang }: { dict: Dictionary; lang: Locale }
                       />
                       <div className={styles.cardBody}>
                         <h3>{tour.name}</h3>
+                        <p className={styles.cities}>{tour.cities}</p>
                         <p className={styles.meta}>
-                          <span>{tour.duration}</span>
-                          <span aria-hidden="true">·</span>
-                          <span>
-                            {dict.tours.from} <b>{tour.price}</b>
-                          </span>
+                          <span>{dict.tours.note}</span>
                           <span className={styles.tag}>{dict.placeholder}</span>
                         </p>
                         <a
                           className={styles.cardBtn}
                           href={wa ?? "#booking"}
-                          data-book-tour={tour.id}
+                          data-book-tour={tour.place}
                           {...(wa ? { target: "_blank", rel: "noopener" } : {})}
                         >
                           <WhatsAppIcon />
@@ -140,13 +137,13 @@ export default function Story({ dict, lang }: { dict: Dictionary; lang: Locale }
           <section className={`${styles.layer} ${styles.arrival}`} data-scene="arrival" data-stop={dict.stops[5]} aria-labelledby="arrival-title">
             <div className={styles.arrivalMedia} data-arrival-media>
               <PhotoSlot
-                src={site.images.volubilis}
+                src={site.images.arrival}
                 alt={dict.arrival.photoLabel}
                 label={dict.arrival.photoLabel}
                 tag={dict.photoPlaceholder}
                 className={styles.fill}
               >
-                <Volubilis />
+                <Destination />
               </PhotoSlot>
             </div>
             <div className={styles.arrivalText} data-arrival-text>
@@ -168,7 +165,7 @@ export default function Story({ dict, lang }: { dict: Dictionary; lang: Locale }
             <div className={`${styles.panel} ${styles.panelStart}`} data-panel="start">
               <div className={styles.panelInner}>
                 <span className={styles.tagLight} data-reveal>
-                  {dict.placeholder}
+                  {dict.why.left.tag}
                 </span>
                 <h2 data-reveal>{dict.why.left.title}</h2>
                 <p data-reveal>{dict.why.left.text}</p>
@@ -177,7 +174,7 @@ export default function Story({ dict, lang }: { dict: Dictionary; lang: Locale }
             <div className={`${styles.panel} ${styles.panelEnd}`} data-panel="end">
               <div className={styles.panelInner}>
                 <span className={styles.tagLight} data-reveal>
-                  {dict.placeholder}
+                  {dict.why.right.tag}
                 </span>
                 <h2 data-reveal>{dict.why.right.title}</h2>
                 <p data-reveal>{dict.why.right.text}</p>
@@ -185,7 +182,7 @@ export default function Story({ dict, lang }: { dict: Dictionary; lang: Locale }
             </div>
           </section>
 
-          {/* The guide: one 4x4 that travels through every scene (stage mode) */}
+          {/* The guide: one truck that travels through every scene (stage mode) */}
           <div className={styles.guide} data-guide aria-hidden="true">
             <div className={styles.guideFlip} data-guide-flip>
               <Jeep className={styles.guideSvg} />
@@ -201,7 +198,7 @@ export default function Story({ dict, lang }: { dict: Dictionary; lang: Locale }
             <p>{dict.booking.sub}</p>
             <div className={styles.contactBtns}>
               {site.whatsapp ? (
-                <a className={styles.btnPrimary} href={whatsappLink(dict.booking.form.intro) ?? "#"} target="_blank" rel="noopener">
+                <a className={styles.btnPrimary} href={whatsappLink("") ?? "#"} target="_blank" rel="noopener">
                   <WhatsAppIcon />
                   {dict.booking.whatsapp}
                 </a>
@@ -222,16 +219,16 @@ export default function Story({ dict, lang }: { dict: Dictionary; lang: Locale }
       <footer className={styles.footer}>
         <div className={styles.footerRow}>
           <span>
-            © Sourizmeknes · {dict.footer.rights}
+            © Souriz Meknès · {dict.footer.rights}
           </span>
           <span>{dict.footer.place}</span>
         </div>
         <p className={styles.wordmark} aria-hidden="true">
-          SOURIZMEKNES
+          SOURIZ MEKNÈS
         </p>
       </footer>
 
-      {/* Phone trip bar: the 4x4 keeps driving along the bottom */}
+      {/* Phone trip bar: the truck keeps driving along the bottom */}
       <div className={styles.tripbar} data-tripbar aria-hidden="true">
         <span className={styles.tripLabel} data-trip-label>
           {dict.stops[0]}

@@ -71,7 +71,7 @@ function desktopStory(root: HTMLElement, rtl: boolean) {
   const beam = q("[data-guide] [data-beam]");
   const gate = q("[data-gate]");
 
-  // ---- the 4x4's route, in stage fractions (u across, v down, s scale) ----
+  // ---- the truck's route, in stage fractions (u across, v down, s scale) ----
   const pts: Record<string, Pt> = {
     gate: { u: 0.7, v: 0.93, s: 1 },
     medina: { u: 0.5, v: 0.955, s: 0.8 },
@@ -79,11 +79,11 @@ function desktopStory(root: HTMLElement, rtl: boolean) {
     top1: { u: ROAD_CURVES[0][0][0] / 1000, v: ROAD_CURVES[0][0][1] / 1000, s: 0.5 },
     roadEnd: { u: ROAD_CURVES[1][3][0] / 1000, v: ROAD_CURVES[1][3][1] / 1000, s: 0.62 },
     gap: { u: 0.5, v: 0.64, s: 0.72 },
-    park: { u: 0.2, v: 0.94, s: 0.62 },
+    park: { u: 0.41, v: 0.905, s: 0.62 },
   };
 
   const measure = () => {
-    // park the 4x4 exactly in front of the drawn gate
+    // park the truck exactly in front of the drawn gate
     const s = stage.getBoundingClientRect();
     const g = gate.getBoundingClientRect();
     const center = (g.left + g.width / 2 - s.left) / s.width;
@@ -177,7 +177,7 @@ function desktopStory(root: HTMLElement, rtl: boolean) {
   drive(1, 1.2, 0.7);
   tl.addLabel("medina", 2.0);
 
-  // 2 -> 3: the 4x4 climbs to the top, tour cards rise in below it
+  // 2 -> 3: the truck climbs to the top, tour cards rise in below it
   drive(2, 1.0, 2.6);
   tl.to(q("[data-medina-art]"), { opacity: 0.3, duration: 0.8 }, 2.8)
     .fromTo(q("[data-scene=tours]"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, 3.2)
@@ -187,7 +187,7 @@ function desktopStory(root: HTMLElement, rtl: boolean) {
   drive(3, 1.6, 3.6);
   tl.addLabel("tours", 5.1);
 
-  // 3 -> 4: dawn over the olive hills, the road draws itself, the 4x4 follows it
+  // 3 -> 4: dawn over the olive hills, the road draws itself, the truck follows it
   tl.to(qa("[data-card]"), { autoAlpha: 0, y: () => -H() * 0.12, duration: 0.4, stagger: 0.04 }, 5.25)
     .to(q("[data-tours-head]"), { autoAlpha: 0, duration: 0.3 }, 5.25)
     .to(q("[data-top-road]"), { autoAlpha: 0, duration: 0.3 }, 5.9)
@@ -202,7 +202,7 @@ function desktopStory(root: HTMLElement, rtl: boolean) {
   drive(4, 2.0, 5.9);
   tl.addLabel("road", 7.2);
 
-  // 4 -> 5: the screen splits into two panels, the 4x4 waits in the gap
+  // 4 -> 5: the screen splits into two panels, the truck waits in the gap
   const pStart = q("[data-panel=start]");
   const pEnd = q("[data-panel=end]");
   tl.set(q("[data-scene=why]"), { autoAlpha: 1 }, 7.9)
@@ -267,7 +267,7 @@ function mobileStory(root: HTMLElement, rtl: boolean) {
   const qa = (s: string) => Array.from(root.querySelectorAll<HTMLElement>(s));
   const D = rtl ? -1 : 1;
 
-  // Trip bar: the 4x4 drives along the bottom as you read the page.
+  // Trip bar: the truck drives along the bottom as you read the page.
   const track = q("[data-trip-track]");
   const jeep = q("[data-trip-jeep]");
   const flipEl = q("[data-trip-flip]");

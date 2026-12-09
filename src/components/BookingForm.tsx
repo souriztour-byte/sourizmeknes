@@ -5,123 +5,82 @@ import type { Dictionary } from "@/lib/i18n";
 import { site, whatsappLink } from "@/site.config";
 import styles from "./BookingForm.module.css";
 
+/* Quote form: departure, destination, weight -> prefilled WhatsApp message.
+   The team confirms the price by hand on WhatsApp. */
 export default function BookingForm({ dict }: { dict: Dictionary }) {
   const f = dict.booking.form;
-  const [tour, setTour] = useState("");
-  const [errors, setErrors] = useState<{ name?: string; people?: string }>({});
+  const [from, setFrom] = useState("");
+  const [to, setTo] = useState("");
+  const [weight, setWeight] = useState("");
+  const [errors, setErrors] = useState<{ cities?: string; weight?: string }>({});
   const [ready, setReady] = useState(false);
 
-  // "Book on WhatsApp" buttons fall back to this form while no number is configured.
+  // Agency cards prefill the destination while no WhatsApp number is configured.
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       const el = (e.target as HTMLElement).closest<HTMLElement>("[data-book-tour]");
-      if (el?.dataset.bookTour) setTour(el.dataset.bookTour);
+      if (el?.dataset.bookTour) setTo(el.dataset.bookTour);
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
   }, []);
 
-  function buildMessage(data: FormData): string | null {
-    const name = String(data.get("name") ?? "").trim();
-    const people = Number(data.get("people"));
-    const next: typeof errors = {};
-    if (!name) next.name = f.required;
-    if (!Number.isFinite(people) || people < 1) next.people = f.peopleError;
-    setErrors(next);
-    if (Object.keys(next).length) return null;
-    const tourName = dict.tours.items.find((t) => t.id === data.get("tour"))?.name ?? f.anyTour;
-    const date = String(data.get("date") ?? "");
-    const msg = String(data.get("message") ?? "").trim();
-    return [
-      f.intro,
-      `${f.name}: ${name}`,
-      `${f.tour}: ${tourName}`,
-      date ? `${f.date}: ${date}` : "",
-      `${f.people}: ${people}`,
-      msg ? `${f.message} ${msg}` : "",
-    ]
-      .filter(Boolean)
-      .join("\n");
-  }
-
-  function send(e: React.FormEvent<HTMLFormElement>, channel: "whatsapp" | "email") {
+  function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const message = buildMessage(new FormData(e.currentTarget));
-    if (!message) return;
-    if (channel === "whatsapp") {
-      const url = whatsappLink(message);
-      if (url) window.open(url, "_blank", "noopener");
-    } else if (site.email) {
-      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent("Sourizmeknes")}&body=${encodeURIComponent(message)}`;
-    }
+    const kg = Number(weight.replace(",", "."));
+    const next: typeof errors = {};
+    if (!from.trim() || !to.trim()) next.cities = f.cityError;
+    if (!Number.isFinite(kg) || kg <= 0) next.weight = f.weightError;
+    setErrors(next);
+    if (Object.keys(next).length) return;
+    const message = f.template.replace("{from}", from.trim()).replace("{to}", to.trim()).replace("{kg}", String(kg));
+    const url = whatsappLink(message);
+    if (url) window.open(url, "_blank", "noopener");
     setReady(true);
   }
 
-  const canSend = Boolean(site.whatsapp || site.email);
+  const canSend = Boolean(site.whatsapp);
 
   return (
-    <form
-      className={styles.form}
-      noValidate
-      onSubmit={(e) => send(e, site.whatsapp ? "whatsapp" : "email")}
-    >
-      <label>
-        <span>{f.name}</span>
-        <input name="name" autoComplete="name" required aria-invalid={errors.name ? true : undefined} aria-describedby="err-name" />
-        <small id="err-name" className={styles.err}>
-          {errors.name}
-        </small>
-      </label>
-      <label>
-        <span>{f.tour}</span>
-        <select name="tour" value={tour} onChange={(e) => setTour(e.target.value)}>
-          <option value="">{f.anyTour}</option>
-          {dict.tours.items.map((t) => (
-            <option key={t.id} value={t.id}>
-              {t.name}
-            </option>
-          ))}
-        </select>
-      </label>
-      <div className={styles.row}>
+    <form className={styles.form} noValidate onSubmit={submit}>
+      <div className={styles.cities}>
         <label>
-          <span>{f.date}</span>
-          <input type="date" name="date" />
+          <span>{f.from}</span>
+          <input name="from" value={from} onChange={(e) => setFrom(e.target.value)} placeholder={f.fromPlaceholder} autoComplete="address-level2" aria-invalid={errors.cities && !from.trim() ? true : undefined} aria-describedby="err-cities" />
         </label>
+        <button
+          type="button"
+          className={styles.swap}
+          aria-label={f.swap}
+          title={f.swap}
+          onClick={() => {
+            setFrom(to);
+            setTo(from);
+          }}
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M7 7h12l-3-3M17 17H5l3 3" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
         <label>
-          <span>{f.people}</span>
-          <input type="number" name="people" min={1} defaultValue={2} inputMode="numeric" aria-invalid={errors.people ? true : undefined} aria-describedby="err-people" />
-          <small id="err-people" className={styles.err}>
-            {errors.people}
-          </small>
+          <span>{f.to}</span>
+          <input name="to" value={to} onChange={(e) => setTo(e.target.value)} placeholder={f.toPlaceholder} aria-invalid={errors.cities && !to.trim() ? true : undefined} aria-describedby="err-cities" />
         </label>
       </div>
+      <small id="err-cities" className={styles.err}>
+        {errors.cities}
+      </small>
       <label>
-        <span>{f.message}</span>
-        <textarea name="message" rows={3} />
+        <span>{f.weight}</span>
+        <input name="weight" value={weight} onChange={(e) => setWeight(e.target.value)} inputMode="decimal" placeholder="10" aria-invalid={errors.weight ? true : undefined} aria-describedby="err-weight" />
+        <small id="err-weight" className={styles.err}>
+          {errors.weight}
+        </small>
       </label>
       <div className={styles.actions}>
-        {site.whatsapp || !site.email ? (
-          <button type="submit" className={styles.submit} disabled={!canSend}>
-            {f.submitWhatsapp}
-          </button>
-        ) : null}
-        {site.email ? (
-          <button
-            type="button"
-            className={site.whatsapp ? styles.secondary : styles.submit}
-            onClick={(e) => {
-              const form = e.currentTarget.form;
-              if (!form) return;
-              const message = buildMessage(new FormData(form));
-              if (!message) return;
-              window.location.href = `mailto:${site.email}?subject=${encodeURIComponent("Sourizmeknes")}&body=${encodeURIComponent(message)}`;
-              setReady(true);
-            }}
-          >
-            {f.submitEmail}
-          </button>
-        ) : null}
+        <button type="submit" className={styles.submit} disabled={!canSend}>
+          {f.submit}
+        </button>
       </div>
       <p className={styles.status} role="status">
         {!canSend ? dict.booking.notConfigured : ready ? f.ready : ""}

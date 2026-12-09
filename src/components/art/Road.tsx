@@ -1,5 +1,5 @@
 /* The S-curve road through the olive hills.
-   ROAD_CURVES is shared with the scroll code so the 4x4 follows the same line.
+   ROAD_CURVES is shared with the scroll code so the truck follows the same line.
    Coordinates are in a 1000 x 1000 box stretched to the screen. */
 export const ROAD_CURVES: [number, number][][] = [
   [[880, 200], [350, 40], [20, 380], [330, 520]],
@@ -40,6 +40,8 @@ export function Hills({ className, layer }: { className?: string; layer: "far" |
     return (
       <svg className={className} viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
         <circle cx="1120" cy="250" r="70" fill="#F6D08A" opacity=".9" />
+        {/* mountains on the horizon */}
+        <path d="M0 470 L120 380 L200 430 L330 330 L430 420 L560 350 L660 440 L800 360 L900 430 L1040 340 L1160 430 L1300 370 L1440 440 V900 H0Z" fill="#C9A57E" opacity=".45" />
         <path d="M0 520 C200 430 360 470 520 440 S860 380 1040 430 S1300 400 1440 440 V900 H0Z" fill="#B9B27A" opacity=".55" />
         <path d="M0 600 C240 520 420 590 640 540 S1020 500 1200 560 S1380 540 1440 560 V900 H0Z" fill="#9AA062" opacity=".75" />
       </svg>
