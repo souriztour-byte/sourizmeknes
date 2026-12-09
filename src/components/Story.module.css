@@ -1,0 +1,934 @@
+/* ------------------------------------------------------------------
+   Default layout = stacked scenes (phones, reduced motion, no JS).
+   The pinned desktop "stage" is switched on at the bottom of this file.
+   ------------------------------------------------------------------ */
+
+.root {
+  position: relative;
+}
+
+.story {
+  display: block;
+}
+
+.stage {
+  position: relative;
+}
+
+.layer {
+  position: relative;
+  overflow: hidden;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.bg,
+.guide,
+.topRoad {
+  display: none;
+}
+
+/* stacked order: Why us comes before the arrival */
+.stage {
+  display: flex;
+  flex-direction: column;
+}
+
+.arrival {
+  order: 1;
+}
+
+.sceneJeep {
+  position: absolute;
+  width: clamp(110px, 30vw, 180px);
+  height: auto;
+  pointer-events: none;
+}
+
+/* 1. Welcome ------------------------------------------------------ */
+.welcome {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: 104px 22px 0;
+  background: var(--sand);
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  color: var(--terracotta-dark);
+}
+
+.heroText {
+  margin-top: 18px;
+}
+
+.headline {
+  font-size: clamp(46px, 12vw, 104px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+[dir="rtl"] .headline {
+  letter-spacing: 0;
+}
+
+.line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.line > span {
+  display: inline-block;
+}
+
+.line:nth-child(3) > span {
+  color: var(--terracotta);
+  font-style: italic;
+}
+
+[dir="rtl"] .line:nth-child(3) > span {
+  font-style: normal;
+}
+
+.heroSub {
+  margin-top: 18px;
+  max-width: 34em;
+  font-size: 17px;
+  color: var(--ink-soft);
+}
+
+.scrollHint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.scrollHint svg {
+  width: 12px;
+  height: 18px;
+}
+
+.gateWrap {
+  position: relative;
+  margin-top: auto;
+  padding-top: 28px;
+  color: var(--terracotta-dark);
+}
+
+.gate {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  margin-inline: auto;
+  height: auto;
+}
+
+.jeepAtGate {
+  inset-block-end: -2px;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+}
+
+[dir="rtl"] .jeepAtGate {
+  transform: translateX(50%) scaleX(-1);
+}
+
+/* 2. Medina ------------------------------------------------------- */
+.medina {
+  gap: 12px;
+  background: var(--night);
+  color: var(--cream);
+  padding: 80px 22px 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.watermarkRow {
+  display: flex;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.watermark {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(64px, 12vw, 220px);
+  line-height: 1;
+  color: var(--cream);
+  opacity: 0.09;
+  letter-spacing: 0.02em;
+}
+
+.medinaLine {
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 6vw, 36px);
+  font-style: italic;
+  line-height: 1.2;
+  max-width: 16em;
+  margin-top: 8px;
+}
+
+[dir="rtl"] .medinaLine {
+  font-style: normal;
+}
+
+.medinaArt {
+  margin-top: 24px;
+  margin-inline: -22px;
+  height: max(180px, calc(100vw * 520 / 1200));
+  color: rgb(251 245 234 / 0.55);
+}
+
+.medinaSvg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 3. Tours -------------------------------------------------------- */
+.tours {
+  background: var(--night);
+  color: var(--cream);
+  padding: 40px 22px 64px;
+}
+
+.toursTitle {
+  font-size: clamp(34px, 8vw, 56px);
+  margin-bottom: 24px;
+}
+
+.cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.cardPhoto {
+  aspect-ratio: 16 / 10;
+}
+
+.cardBody {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+}
+
+.cardBody h3 {
+  font-size: 26px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.meta b {
+  color: var(--ink);
+}
+
+.tag,
+.tagLight {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.tag {
+  background: rgb(196 97 63 / 0.14);
+  color: var(--terracotta-dark);
+}
+
+.tagLight {
+  justify-self: start;
+  background: rgb(251 245 234 / 0.18);
+  color: var(--cream);
+}
+
+.cardBtn,
+.btnPrimary,
+.btnGhost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+  transition: background-color 0.2s ease;
+}
+
+.cardBtn,
+.btnPrimary {
+  background: var(--terracotta);
+  color: var(--cream);
+}
+
+.cardBtn:hover,
+.btnPrimary:hover {
+  background: var(--terracotta-dark);
+}
+
+.btnGhost {
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+
+/* 4. Road --------------------------------------------------------- */
+.road {
+  height: 110svh;
+  min-height: 640px;
+  background: linear-gradient(180deg, #f6dcae 0%, #efd09c 45%, #e8c792 100%);
+}
+
+.hillsFar,
+.hillsNear,
+.roadWrap {
+  position: absolute;
+  inset: 0;
+}
+
+.jeepOnRoad {
+  inset-inline-start: 33%;
+  top: 52%;
+  transform: translate(-50%, -88%) scale(0.8);
+}
+
+[dir="rtl"] .roadWrap {
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] .jeepOnRoad {
+  transform: translate(50%, -88%) scale(0.8) scaleX(-1);
+}
+
+.roadCaption {
+  position: absolute;
+  inset-inline-start: 22px;
+  inset-block-start: 96px;
+  max-width: min(78vw, 420px);
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  background: rgb(251 245 234 / 0.92);
+}
+
+.roadCaption h2 {
+  font-size: clamp(30px, 7vw, 48px);
+}
+
+.roadCaption p {
+  margin-top: 6px;
+  color: var(--ink-soft);
+}
+
+/* 5. Why us ------------------------------------------------------- */
+.why {
+  display: grid;
+}
+
+.panel {
+  position: relative;
+  color: var(--cream);
+  padding: 56px 22px;
+}
+
+.panelStart {
+  background: var(--terracotta);
+}
+
+.panelEnd {
+  background: var(--majorelle);
+}
+
+.panel::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: 44px;
+  background-image: var(--zellige-light);
+  background-size: 44px 44px;
+}
+
+.panelEnd::after {
+  inset-inline-end: auto;
+  inset-inline-start: 0;
+}
+
+.panelInner {
+  display: grid;
+  gap: 14px;
+  max-width: 30em;
+  padding-inline-end: 40px;
+}
+
+.panelEnd .panelInner {
+  padding-inline: 40px 0;
+}
+
+.panelInner h2 {
+  font-size: clamp(34px, 8vw, 60px);
+}
+
+.panelInner p {
+  font-size: 17px;
+  opacity: 0.9;
+}
+
+/* 6. Arrival ------------------------------------------------------ */
+.arrival {
+  display: flex;
+  flex-direction: column;
+  background: var(--sand);
+}
+
+.arrivalMedia {
+  position: relative;
+  height: 78svh;
+  min-height: 420px;
+  overflow: hidden;
+}
+
+.arrivalText {
+  position: absolute;
+  inset-block-start: 96px;
+  inset-inline: 22px;
+  color: var(--ink);
+}
+
+.kicker {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--terracotta-dark);
+}
+
+.arrivalText h2 {
+  font-size: clamp(40px, 10vw, 92px);
+  max-width: 10em;
+}
+
+.promises {
+  list-style: none;
+  margin: 0;
+  padding: 20px 22px 40px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.promises li {
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--cream);
+  font-weight: 600;
+  box-shadow: 0 10px 30px -18px rgb(42 30 23 / 0.5);
+}
+
+.jeepParked {
+  inset-inline-start: 8%;
+  top: calc(78svh - 12px);
+  transform: translateY(-100%);
+  width: clamp(100px, 26vw, 160px);
+}
+
+[dir="rtl"] .jeepParked {
+  transform: translateY(-100%) scaleX(-1);
+}
+
+/* Booking + footer ------------------------------------------------ */
+.booking {
+  position: relative;
+  padding: 72px 22px 64px;
+  background: var(--sand);
+}
+
+.booking::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: 18px;
+  background-color: var(--sand-2);
+  background-image: var(--zellige);
+  background-size: 36px 36px;
+}
+
+.bookingInner {
+  display: grid;
+  gap: 32px;
+  max-width: 1160px;
+  margin-inline: auto;
+}
+
+.bookingIntro {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+
+.bookingIntro h2 {
+  font-size: clamp(42px, 9vw, 80px);
+}
+
+.bookingIntro > p {
+  font-size: 18px;
+  color: var(--ink-soft);
+  max-width: 28em;
+}
+
+.contactBtns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.note {
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--cream);
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.bookingJeep {
+  width: clamp(140px, 30vw, 240px);
+  height: auto;
+  margin-top: 16px;
+}
+
+[dir="rtl"] .bookingJeep {
+  transform: scaleX(-1);
+}
+
+.footer {
+  position: relative;
+  overflow: hidden;
+  padding: 28px 22px 0;
+  background: var(--sand-2);
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.footerRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  max-width: 1160px;
+  margin-inline: auto;
+}
+
+.wordmark {
+  margin: 12px 0 0;
+  font-family: var(--font-serif-latin), Georgia, serif;
+  font-weight: 700;
+  font-size: 12.6vw;
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--terracotta);
+  opacity: 0.16;
+  transform: translateY(8%);
+}
+
+/* Phone trip bar -------------------------------------------------- */
+.tripbar {
+  display: none;
+}
+
+@media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+  .root {
+    padding-bottom: 76px;
+  }
+
+  .gateWrap {
+    margin-bottom: 84px;
+  }
+
+  .tripbar {
+    position: fixed;
+    z-index: 40;
+    inset-inline: 12px;
+    inset-block-end: max(12px, env(safe-area-inset-bottom));
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 52px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: rgb(42 30 23 / 0.92);
+    color: var(--cream);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 12px 30px -12px rgb(0 0 0 / 0.5);
+  }
+
+  .tripLabel {
+    flex: none;
+    min-width: 6.5em;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .tripTrack {
+    position: relative;
+    flex: 1;
+    height: 100%;
+    background: linear-gradient(currentColor, currentColor) center 70% / 100% 2px no-repeat;
+    color: rgb(251 245 234 / 0.35);
+  }
+
+  .tripJeep {
+    position: absolute;
+    inset-inline-start: 0;
+    bottom: 10px;
+    width: 52px;
+    color: var(--cream);
+  }
+
+  .tripJeep svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .tripJeep > span {
+    display: block;
+  }
+}
+
+@media (min-width: 640px) {
+  .welcome,
+  .medina,
+  .tours,
+  .panel,
+  .booking,
+  .promises {
+    padding-inline: 5vw;
+  }
+
+  .arrivalText {
+    inset-inline: 5vw;
+  }
+
+  .why {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 900px) {
+  .bookingInner {
+    grid-template-columns: 1fr 1.1fr;
+    align-items: start;
+    gap: 6vw;
+  }
+
+  .booking {
+    padding-block: 110px 90px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Desktop stage: one pinned screen, scenes are layers, scroll drives it.
+   ------------------------------------------------------------------ */
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  :global(html.js) .stage {
+    display: block;
+    height: 100vh;
+    overflow: hidden;
+    background: var(--sand);
+  }
+
+  :global(html.js) .layer {
+    position: absolute;
+    inset: 0;
+    min-height: 0;
+    height: auto;
+    padding: 0;
+    background: none;
+  }
+
+  :global(html.js) .sceneJeep {
+    display: none;
+  }
+
+  :global(html.js) .bg {
+    display: block;
+    position: absolute;
+    inset: 0;
+  }
+
+  :global(html.js) .bgNight {
+    z-index: 1;
+    background: radial-gradient(120% 80% at 50% 100%, var(--night-2) 0%, var(--night) 60%);
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  :global(html.js) .welcome { z-index: 2; }
+  :global(html.js) .medina { z-index: 3; }
+  :global(html.js) .tours { z-index: 4; }
+  :global(html.js) .road { z-index: 5; }
+  :global(html.js) .arrival { z-index: 6; }
+  :global(html.js) .why { z-index: 7; }
+
+  :global(html.js) .medina,
+  :global(html.js) .tours,
+  :global(html.js) .road,
+  :global(html.js) .arrival,
+  :global(html.js) .why {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  /* guide jeep */
+  :global(html.js) .guide {
+    display: block;
+    position: absolute;
+    z-index: 9;
+    left: 0;
+    top: 0;
+    width: clamp(160px, 17vw, 270px);
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  :global(html.js) .guideSvg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* 1 */
+  :global(html.js) .label {
+    position: absolute;
+    inset-block-start: 96px;
+    inset-inline-start: 5vw;
+  }
+
+  :global(html.js) .heroText {
+    position: absolute;
+    inset-inline-start: 5vw;
+    inset-block-start: 50%;
+    width: 44vw;
+    margin: 0;
+    transform: translateY(-46%);
+  }
+
+  :global(html.js) .headline {
+    font-size: clamp(56px, 6.6vw, 112px);
+  }
+
+  :global(html.js) .gateWrap {
+    position: absolute;
+    inset-inline-end: 3vw;
+    inset-block-end: 5vh;
+    width: min(50vw, 100vh);
+    margin: 0;
+    padding: 0;
+  }
+
+  :global(html.js) .gate {
+    max-width: none;
+  }
+
+  /* 2 */
+  :global(html.js) .watermarkRow {
+    position: absolute;
+    inset-inline: 0;
+    top: 30%;
+  }
+
+  :global(html.js) .watermark {
+    font-size: 17vw;
+  }
+
+  :global(html.js) .medinaLine {
+    position: absolute;
+    inset-inline-start: 5vw;
+    top: 15vh;
+    max-width: 30vw;
+    margin: 0;
+    font-size: clamp(26px, 2.4vw, 38px);
+  }
+
+  :global(html.js) .medinaArt {
+    position: absolute;
+    margin-inline: 0;
+    inset-inline: 0;
+    bottom: 0;
+    height: 52vh;
+    margin: 0;
+  }
+
+  /* 3 */
+  :global(html.js) .topRoad {
+    display: block;
+    position: absolute;
+    inset-inline: 0;
+    top: 22vh;
+    height: 2px;
+    margin-top: -2px;
+    background: repeating-linear-gradient(90deg, rgb(251 245 234 / 0.45) 0 18px, transparent 18px 34px);
+  }
+
+  :global(html.js) .toursInner {
+    position: absolute;
+    inset-inline: 5vw;
+    top: 30vh;
+    bottom: 5vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  :global(html.js) .toursTitle {
+    font-size: clamp(30px, 2.8vw, 46px);
+    margin-bottom: 2.4vh;
+  }
+
+  :global(html.js) .cards {
+    flex: 1;
+    min-height: 0;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.4vw;
+  }
+
+  :global(html.js) .card {
+    min-height: 0;
+  }
+
+  :global(html.js) .cardPhoto {
+    flex: 1;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+
+  :global(html.js) .cardBody {
+    padding: 14px 16px 16px;
+    gap: 8px;
+  }
+
+  :global(html.js) .cardBody h3 {
+    font-size: clamp(20px, 1.7vw, 28px);
+  }
+
+  /* 4 */
+  :global(html.js) .road {
+    background: linear-gradient(180deg, #f6dcae 0%, #efd09c 45%, #e8c792 100%);
+  }
+
+  :global(html.js) .roadCaption {
+    inset-block-start: auto;
+    inset-block-end: 7vh;
+    inset-inline-start: 5vw;
+    max-width: 30vw;
+  }
+
+  :global(html.js) .roadCaption h2 {
+    font-size: clamp(32px, 3vw, 52px);
+  }
+
+  /* 5 */
+  :global(html.js) .why {
+    display: block;
+  }
+
+  :global(html.js) .panel {
+    position: absolute;
+    inset-block: 0;
+    width: calc(50% - 9vw);
+    display: flex;
+    align-items: center;
+    padding: 0 3.5vw;
+  }
+
+  :global(html.js) .panelStart {
+    inset-inline-start: 0;
+  }
+
+  :global(html.js) .panelEnd {
+    inset-inline-end: 0;
+  }
+
+  :global(html.js) .panelInner h2 {
+    font-size: clamp(36px, 3.4vw, 60px);
+  }
+
+  /* 6 */
+  :global(html.js) .arrivalMedia {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    min-height: 0;
+    will-change: transform;
+  }
+
+  :global(html.js) .arrivalText {
+    inset-block-start: 14vh;
+    inset-inline: 5vw auto;
+    max-width: 44vw;
+  }
+
+  :global(html.js) .arrivalText h2 {
+    font-size: clamp(48px, 5.6vw, 96px);
+  }
+
+  :global(html.js) .promises {
+    position: absolute;
+    inset: 0;
+    padding: 0;
+    display: block;
+    pointer-events: none;
+  }
+
+  :global(html.js) .promises li {
+    position: absolute;
+    font-size: clamp(15px, 1.15vw, 18px);
+  }
+
+  :global(html.js) .promises li:nth-child(1) { inset-inline-start: 5vw; top: 50vh; }
+  :global(html.js) .promises li:nth-child(2) { inset-inline-end: 7vw; top: 22vh; }
+  :global(html.js) .promises li:nth-child(3) { inset-inline-end: 16vw; top: 62vh; }
+  :global(html.js) .promises li:nth-child(4) { inset-inline-start: 47vw; top: 38vh; }
+}

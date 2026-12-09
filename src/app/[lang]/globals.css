@@ -1,0 +1,100 @@
+:root {
+  --sand: #f3e7d3;
+  --sand-2: #e9d6b8;
+  --cream: #fbf5ea;
+  --ink: #2a1e17;
+  --ink-soft: #5e4c40;
+  --terracotta: #c4613f;
+  --terracotta-dark: #a44c2e;
+  --majorelle: #2b47c9;
+  --majorelle-dark: #1f359c;
+  --night: #101a3a;
+  --night-2: #1b2858;
+  --olive: #7d8a4c;
+  --gold: #e7a955;
+  --radius: 18px;
+  --font-serif: var(--font-serif-latin), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-sans-latin), "Manrope", system-ui, sans-serif;
+  --zellige: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23c4613f' stroke-width='1.1' opacity='.45'%3E%3Cpath d='M12 12h24v24H12z'/%3E%3Cpath d='M12 12h24v24H12z' transform='rotate(45 24 24)'/%3E%3Cpath d='M24 15l3 6 6 3-6 3-3 6-3-6-6-3 6-3z'/%3E%3C/g%3E%3C/svg%3E");
+  --zellige-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23fbf5ea' stroke-width='1.1' opacity='.35'%3E%3Cpath d='M12 12h24v24H12z'/%3E%3Cpath d='M12 12h24v24H12z' transform='rotate(45 24 24)'/%3E%3Cpath d='M24 15l3 6 6 3-6 3-3 6-3-6-6-3 6-3z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+[dir="rtl"] {
+  --font-serif: var(--font-serif-arabic), "Amiri", serif;
+  --font-sans: var(--font-sans-arabic), "IBM Plex Sans Arabic", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 80px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.lenis) {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--sand);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.05;
+  margin: 0;
+  text-wrap: balance;
+}
+
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3 {
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--majorelle);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sourizmeknes
 
-## Getting Started
+Website for Sourizmeknes, private tours from Meknes, Morocco. The homepage is one continuous scroll story: a vintage 4x4 leaves Bab Mansour, drives through the medina, past the tours, along the olive-hill road and arrives at Volubilis.
 
-First, run the development server:
+Built with Next.js (App Router, TypeScript), CSS Modules, GSAP + ScrollTrigger and Lenis.
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000 (redirects to /en, /fr or /ar)
+npm run build && npm start
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Edit your details
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Everything business-specific is in **`src/site.config.ts`**:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `whatsapp`: number in international format, digits only (e.g. `212612345678`). While it is empty, the "Book on WhatsApp" buttons scroll to the booking form.
+- `email`: contact email for the form.
+- `url`: the real domain (used for SEO, sitemap and share images). Currently a placeholder.
+- `images`: put photos in `public/images/` and set their paths here (`/images/volubilis.jpg`). Empty paths keep the drawn placeholders.
 
-## Learn More
+Texts in all three languages live in `src/dictionaries/en.ts`, `fr.ts` and `ar.ts`. Tour durations, prices and the "Why us" texts are **placeholders** and are labelled as such on the page.
 
-To learn more about Next.js, take a look at the following resources:
+## How the story works
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `src/components/Story.tsx`: the markup for all six scenes, booking and footer.
+- `src/lib/storyMotion.ts`: the scroll animation.
+  - **Desktop** (900px and wider): one pinned stage, a single scrubbed GSAP timeline, Lenis smooth scrolling. The 4x4 follows a route function, including the same S-curve that draws the road (`src/components/art/Road.tsx`). Only transform, opacity, clip-path and filter are animated.
+  - **Phones**: scenes are stacked with native scrolling, light scroll effects, and a bottom trip bar where the 4x4 drives along as you read.
+  - **Reduced motion**: every scene is shown as a still, nothing animates.
+- `src/components/art/`: the 4x4, Bab Mansour, the medina, the road and hills, and Volubilis, all drawn as SVG.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## SEO
 
-## Deploy on Vercel
+Per-language titles and descriptions, hreflang alternates, Open Graph and Twitter cards, a generated share image (`src/app/[lang]/opengraph-image.tsx`), `robots.txt`, `sitemap.xml`, and TravelAgency + TouristTrip structured data (no prices are published until real ones are set).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Screenshots
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See `docs/screenshots/` for every scene on desktop (EN, FR, AR) and phone (EN, AR).

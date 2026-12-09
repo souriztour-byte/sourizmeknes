@@ -1,0 +1,135 @@
+.header {
+  position: fixed;
+  z-index: 50;
+  inset-block-start: 0;
+  inset-inline: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 12px max(16px, env(safe-area-inset-left));
+  pointer-events: none;
+}
+
+.header > * {
+  pointer-events: auto;
+}
+
+.skip {
+  position: absolute;
+  inset-inline-start: 12px;
+  inset-block-start: -60px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--cream);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.skip:focus {
+  inset-block-start: 12px;
+}
+
+.brand,
+.nav,
+.langs {
+  display: flex;
+  align-items: center;
+  height: 46px;
+  border-radius: 999px;
+  background: rgb(251 245 234 / 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 6px 24px -12px rgb(42 30 23 / 0.35);
+}
+
+.brand {
+  gap: 8px;
+  padding: 0 16px 0 10px;
+  color: var(--terracotta-dark);
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+}
+
+.brand svg {
+  width: 26px;
+  height: 26px;
+}
+
+.nav {
+  margin-inline-start: auto;
+  padding: 4px;
+  gap: 2px;
+}
+
+.nav a,
+.langs a {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  transition: background-color 0.2s ease;
+}
+
+.nav a:hover,
+.langs a:hover {
+  background: var(--sand-2);
+}
+
+.nav .book {
+  background: var(--terracotta);
+  color: var(--cream);
+}
+
+.nav .book:hover {
+  background: var(--terracotta-dark);
+}
+
+.langs {
+  padding: 4px;
+  gap: 2px;
+}
+
+.langs a {
+  padding: 0 10px;
+  font-size: 13px;
+}
+
+.langs a[aria-current="page"] {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+@media (max-width: 899px) {
+  .nav a:not(.book) {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .header {
+    gap: 6px;
+  }
+
+  .brand span {
+    display: none;
+  }
+
+  .brand {
+    padding: 0 10px;
+  }
+
+  .langs a {
+    padding: 0 8px;
+  }
+
+  .nav a {
+    padding: 0 12px;
+  }
+}

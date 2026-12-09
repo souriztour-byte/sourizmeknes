@@ -1,0 +1,47 @@
+.slot {
+  position: relative;
+  overflow: hidden;
+}
+
+.img {
+  object-fit: cover;
+}
+
+.empty {
+  background: linear-gradient(160deg, #efdcbc, #e3c9a2);
+}
+
+.empty::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--zellige);
+  background-size: 64px 64px;
+  opacity: 0.45;
+}
+
+.empty > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.label {
+  position: absolute;
+  inset-block-end: 10px;
+  inset-inline-end: 10px;
+  max-width: calc(100% - 20px);
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgb(251 245 234 / 0.92);
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.label b {
+  font-weight: 700;
+  color: var(--terracotta-dark);
+  margin-inline-end: 4px;
+}
